@@ -1,0 +1,989 @@
+
+/* ========================================
+   COUNTDOWN PAGE
+   BEIGE CIRCULAR THEME
+======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #e8dcc4;
+    color: #191816;
+    font-family: 'Inter', sans-serif;
+    min-height: 100vh;
+}
+
+
+/* ========================================
+   TOP RIGHT CONTROLS
+======================================== */
+
+.top-right-controls {
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    z-index: 1000;
+}
+
+
+/* ========================================
+   LANGUAGE SWITCHER
+======================================== */
+
+.language-switcher {
+    position: relative;
+}
+
+.language-button {
+    height: 42px;
+    min-width: 58px;
+    padding: 0 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: #e8dcc4;
+    border: 1px solid rgba(25, 24, 22, 0.1);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.language-button img {
+    display: block;
+    width: 21px;
+    height: auto;
+}
+
+.language-chevron {
+    font-size: 12px;
+    color: #191816;
+}
+
+.language-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 155px;
+    padding: 6px;
+    background: #f2e9d8;
+    border: 1px solid rgba(25, 24, 22, 0.12);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    display: none;
+}
+
+.language-switcher.open .language-dropdown {
+    display: block;
+}
+
+.language-option {
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    color: #191816;
+    cursor: pointer;
+    text-align: left;
+}
+
+.language-option:hover,
+.language-option.active {
+    background: rgba(25, 24, 22, 0.07);
+}
+
+.language-option img {
+    width: 20px;
+}
+
+.language-check {
+    margin-left: auto;
+}
+
+
+/* ========================================
+   HAMBURGER MENU
+======================================== */
+
+.page-menu {
+    position: relative;
+}
+
+.page-menu-button {
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    background: #e8dcc4;
+    border: 1px solid rgba(25, 24, 22, 0.12);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.10);
+}
+
+.page-menu-button span {
+    display: block;
+    height: 2px;
+    background: #191816;
+    border-radius: 2px;
+    transition: width 0.25s ease, transform 0.25s ease;
+}
+
+.page-menu-button span:first-child {
+    width: 19px;
+}
+
+.page-menu-button span:last-child {
+    width: 12px;
+}
+
+.page-menu.open .page-menu-button span:first-child {
+    transform: translateY(4px) rotate(45deg);
+    width: 17px;
+}
+
+.page-menu.open .page-menu-button span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+    width: 17px;
+}
+
+.page-menu-dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    width: 190px;
+    padding: 7px;
+    background: #f2e9d8;
+    border: 1px solid rgba(25, 24, 22, 0.12);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    display: none;
+}
+
+.page-menu.open .page-menu-dropdown {
+    display: block;
+}
+
+.page-menu-link {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px;
+    color: #191816;
+    text-decoration: none;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+    border-radius: 6px;
+    transition: background 0.2s ease;
+}
+
+.page-menu-link:hover {
+    background: rgba(25, 24, 22, 0.07);
+}
+
+.menu-arrow {
+    font-size: 14px;
+}
+
+
+/* ========================================
+   MAIN PAGE
+======================================== */
+
+.countdown-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 70px 20px;
+    overflow: hidden;
+}
+
+
+/* ========================================
+   CIRCULAR COUNTDOWN
+======================================== */
+
+.countdown-circle {
+    position: relative;
+    width: min(min(74vw, 620px), 70vh);
+    aspect-ratio: 1 / 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+/* SVG */
+
+.circle-progress {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-90deg);
+    overflow: visible;
+}
+
+.circle-track {
+    fill: none;
+    stroke: rgba(25, 24, 22, 0.22);
+    stroke-width: 2.5;
+}
+
+.circle-remaining {
+    fill: none;
+    stroke: #191816;
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-dasharray: 2073.45;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+}
+
+
+/* ========================================
+   CONTENT INSIDE CIRCLE
+======================================== */
+
+.countdown-content {
+    position: relative;
+    z-index: 2;
+    width: 85%;
+    max-width: 570px;
+    text-align: center;
+
+    /* Extra breathing room */
+    transform: scale(0.92);
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #917b5e;
+    margin-bottom: 23px;
+}
+
+.countdown-content h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(38px, 5.5vw, 65px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #191816;
+    margin-bottom: 25px;
+}
+
+.countdown-description {
+    max-width: 440px;
+    margin: 0 auto;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #665b4b;
+}
+
+.countdown-date {
+    margin-top: 40px;
+    font-size: 10px;
+    letter-spacing: 4px;
+    color: #917b5e;
+}
+
+
+/* ========================================
+   COUNTDOWN TIMER
+======================================== */
+
+.countdown-timer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: clamp(8px, 2vw, 23px);
+    margin-top: 30px;
+}
+
+.countdown-unit {
+    min-width: 75px;
+}
+
+.countdown-unit span {
+    display: block;
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 6vw, 67px);
+    line-height: 1.1;
+    color: #191816;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown-unit p {
+    margin-top: 9px;
+    font-size: 8px;
+    letter-spacing: 2.5px;
+    color: #917b5e;
+}
+
+.countdown-separator {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(30px, 4.5vw, 50px);
+    color: #a89475;
+    transform: translateY(-8px);
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.countdown-footer {
+    margin-top: 45px;
+    font-family: 'DM Serif Display', serif;
+    font-size: 17px;
+    font-style: italic;
+    color: #78654c;
+}
+
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 900px) {
+
+    .countdown-circle {
+        width: min(88vw, 680px);
+    }
+
+    .countdown-content {
+        width: 86%;
+        transform: scale(0.90);
+    }
+
+}
+
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .top-right-controls {
+        top: 18px;
+        right: 18px;
+        gap: 7px;
+    }
+
+    .language-button {
+        height: 38px;
+        min-width: 53px;
+    }
+
+    .page-menu-button {
+        width: 38px;
+        height: 38px;
+    }
+
+    .countdown-page {
+        padding: 85px 12px 45px;
+    }
+
+    .countdown-circle {
+        width: min(94vw, 560px);
+    }
+
+    .countdown-content {
+        width: 88%;
+        transform: scale(0.88);
+    }
+
+    .eyebrow {
+        font-size: 8px;
+        letter-spacing: 3px;
+        margin-bottom: 15px;
+    }
+
+    .countdown-content h1 {
+        font-size: clamp(27px, 7vw, 40px);
+        margin-bottom: 17px;
+    }
+
+    .countdown-description {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .countdown-date {
+        margin-top: 30px;
+        font-size: 8px;
+        letter-spacing: 2px;
+    }
+
+    .countdown-timer {
+        gap: 4px;
+        margin-top: 23px;
+    }
+
+    .countdown-unit {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .countdown-unit span {
+        font-size: clamp(25px, 7vw, 39px);
+    }
+
+    .countdown-unit p {
+        margin-top: 6px;
+        font-size: 6px;
+        letter-spacing: 1px;
+    }
+
+    .countdown-separator {
+        font-size: 23px;
+    }
+
+    .countdown-footer {
+        margin-top: 32px;
+        font-size: 13px;
+    }
+
+}
+
+
+/* ========================================
+   SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+    .countdown-content {
+        transform: scale(0.84);
+    }
+
+    .countdown-content h1 {
+        font-size: 26px;
+    }
+
+    .countdown-description {
+        font-size: 9px;
+    }
+
+    .countdown-unit span {
+        font-size: 24px;
+    }
+
+    .countdown-separator {
+        font-size: 20px;
+    }
+
+    .countdown-footer {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   SLIDE 21 - A BIRTHDAY MADE SPECIAL
+========================================= */
+
+.slide21 {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    box-sizing: border-box;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #191816;
+    color: #e8dcc4;
+
+    padding: clamp(45px, 6vh, 65px) clamp(22px, 8vw, 120px) 125px;
+
+    scrollbar-width: thin;
+    scrollbar-color: rgba(232, 220, 196, 0.3) transparent;
+}
+
+.slide21::-webkit-scrollbar {
+    width: 5px;
+}
+
+.slide21::-webkit-scrollbar-thumb {
+    background: rgba(232, 220, 196, 0.3);
+    border-radius: 10px;
+}
+
+.slide21-container {
+    width: 100%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+
+.slide21-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.slide21-number,
+.slide21-date {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+    line-height: 1.6;
+
+    color: #b8a98d;
+}
+
+.slide21-date {
+    text-align: right;
+}
+
+/* TITLE */
+
+.slide21-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(40px, 5vw, 65px);
+    font-weight: 400;
+
+    line-height: 1.1;
+    letter-spacing: -1px;
+
+    margin: 0 0 35px;
+
+    color: #e8dcc4;
+}
+
+/* IMAGE */
+
+.slide21-image-wrapper {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto 40px;
+}
+
+.slide21-image-wrapper img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+    max-height: 580px;
+
+    object-fit: contain;
+
+    border: 1px solid rgba(232, 220, 196, 0.2);
+}
+
+.slide21-image-caption {
+    margin: 12px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-style: italic;
+
+    text-align: center;
+
+    color: #b8a98d;
+}
+
+/* STORY */
+
+.slide21-story {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0 auto;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    line-height: 2;
+
+    color: #d0c4ae;
+}
+
+.slide21-story p {
+    margin: 0 0 22px;
+}
+
+.slide21-story p:last-child {
+    margin-bottom: 0;
+}
+
+/* QUOTE */
+
+.slide21-story .slide21-quote {
+    margin-top: 35px;
+    padding: 25px 0;
+
+    border-top: 1px solid rgba(232, 220, 196, 0.25);
+    border-bottom: 1px solid rgba(232, 220, 196, 0.25);
+
+    color: #e8dcc4;
+
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(22px, 3vw, 30px);
+    font-style: italic;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* SIGNATURE */
+
+.slide21-signature {
+    max-width: 850px;
+
+    margin: 65px auto 0;
+    padding-top: 30px;
+
+    border-top: 1px solid rgba(232, 220, 196, 0.25);
+
+    text-align: center;
+}
+
+.slide21-signature p {
+    margin: 0 0 12px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-style: italic;
+
+    color: #b8a98d;
+}
+
+.slide21-signature h2 {
+    margin: 12px 0 20px;
+
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    font-weight: 400;
+
+    color: #e8dcc4;
+}
+
+.slide21-signature .slide21-signature-date {
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-style: normal;
+
+    letter-spacing: 2.5px;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .slide21 {
+        padding: 65px 22px 120px;
+    }
+
+    .slide21-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 7px;
+        margin-bottom: 23px;
+    }
+
+    .slide21-number,
+    .slide21-date {
+        font-size: 9px;
+        letter-spacing: 2px;
+        text-align: left;
+    }
+
+    .slide21-title {
+        font-size: clamp(36px, 9vw, 46px);
+        line-height: 1.1;
+
+        margin-bottom: 27px;
+    }
+
+    .slide21-image-wrapper {
+        margin-bottom: 32px;
+    }
+
+    .slide21-image-wrapper img {
+        max-height: none;
+    }
+
+    .slide21-story {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .slide21-story p {
+        margin-bottom: 19px;
+    }
+
+    .slide21-story .slide21-quote {
+        margin-top: 28px;
+        padding: 20px 0;
+
+        font-size: 22px;
+    }
+
+    .slide21-signature {
+        margin-top: 50px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .slide21 {
+        padding-left: 17px;
+        padding-right: 17px;
+    }
+
+    .slide21-title {
+        font-size: 34px;
+    }
+
+    .slide21-story {
+        font-size: 12px;
+    }
+
+    .slide21-number,
+    .slide21-date {
+        font-size: 8px;
+    }
+
+}
+
+/* =========================================
+   SLIDE 22 - TO BE CONTINUED
+========================================= */
+
+.slide22 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+
+    box-sizing: border-box;
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    background: #e8dcc4;
+    color: #191816;
+
+    padding: 60px 25px 130px;
+}
+
+.slide22-container {
+    width: 100%;
+    max-width: 850px;
+
+    margin: auto;
+    text-align: center;
+}
+
+/* EYEBROW */
+
+.slide22-eyebrow {
+    margin: 0 0 25px;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 4px;
+    color: #8e8069;
+}
+
+/* TITLE */
+
+.slide22-title {
+    margin: 0;
+
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(55px, 9vw, 105px);
+    font-weight: 400;
+
+    line-height: 1.1;
+    letter-spacing: -2px;
+
+    color: #191816;
+}
+
+/* DIVIDER */
+
+.slide22-divider {
+    width: 65px;
+    height: 1px;
+
+    margin: 45px auto;
+
+    background: rgba(25, 24, 22, 0.35);
+}
+
+/* MESSAGE */
+
+.slide22-message {
+    max-width: 680px;
+
+    margin: 0 auto;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    line-height: 2;
+
+    color: #514a3e;
+}
+
+/* FINAL LINE */
+
+.slide22-final-line {
+    margin: 35px auto 45px;
+
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(21px, 3vw, 28px);
+    font-style: italic;
+    line-height: 1.5;
+
+    color: #191816;
+}
+
+/* COUNTDOWN BUTTON */
+
+.slide22-countdown-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 20px;
+
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 17px 25px;
+
+    border: 1px solid #191816;
+
+    color: #191816;
+    background: transparent;
+
+    text-decoration: none;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.slide22-countdown-button:hover {
+    background: #191816;
+    color: #e8dcc4;
+
+    transform: translateY(-3px);
+}
+
+.slide22-button-arrow {
+    font-size: 16px;
+    transition: transform 0.3s ease;
+}
+
+.slide22-countdown-button:hover .slide22-button-arrow {
+    transform: translate(3px, -3px);
+}
+
+/* FOOTER */
+
+.slide22-footer {
+    margin: 45px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+
+    letter-spacing: 3px;
+
+    color: #8e8069;
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+
+    .slide22 {
+        padding: 55px 23px 120px;
+    }
+
+    .slide22-eyebrow {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .slide22-title {
+        font-size: clamp(48px, 12vw, 68px);
+        letter-spacing: -1px;
+    }
+
+    .slide22-divider {
+        margin: 35px auto;
+    }
+
+    .slide22-message {
+        font-size: 13px;
+        line-height: 1.9;
+    }
+
+    .slide22-final-line {
+        font-size: 22px;
+        margin: 30px auto 38px;
+    }
+
+    .slide22-countdown-button {
+        gap: 12px;
+        padding: 15px 17px;
+
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .slide22-footer {
+        margin-top: 38px;
+        font-size: 8px;
+    }
+
+}
